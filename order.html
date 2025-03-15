@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Appointment is Booked</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1 class="title">Your Appointment is Booked</h1>
+    <p class="message">Thank you for choosing furry friends!</p>
+    <button class="button" onclick="goToHomepage()">Back to Homepage</button>
+    <!-- Paper cracker -->
+    <div class="cracker"></div>
+
+    <script>
+        function goToHomepage() {
+            window.location.href = "/nhome"; // Change this to the actual homepage URL
+        }
+    </script>
+</body>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.content {
+    text-align: center;
+    margin-bottom: 50px; /* Add some margin to create space between content and button */
+}
+
+.title {
+    color: #4caf50;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+.message {
+    font-size: 18px;
+    margin-bottom: 20px;
+    animation: slideIn 1s ease-in-out;
+}
+
+.button {
+    background-color: #4caf50;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    text-transform: uppercase;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+    animation: fadeIn 1s ease-in-out;
+}
+
+.button:hover {
+    background-color: #45a049;
+}
+
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+</style>
+</html>

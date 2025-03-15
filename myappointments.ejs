@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Appointments</title>
+</head>
+<body>
+    <h1>My Appointments</h1>
+    <ul>
+        <% if (appointments.length === 0) { %>
+            <li>No appointments found.</li>
+        <% } else { %>
+            <% appointments.forEach(appointment => { %>
+                <li>
+                    <strong>Date:</strong> <%= appointment.date %><br>
+                    <strong>Time:</strong> <%= appointment.time %><br>
+                </li>
+            <% }) %>
+        <% } %>
+    </ul>
+    <a href="/nhome">Back to Home</a>
+</body>
+</html>

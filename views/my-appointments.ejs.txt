@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/style.css">
+    <title>My Appointments</title>
+<style>
+ /* General body styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* A cleaner font */
+    background-color: #eef2f3; /* Light gray background */
+    margin: 0;
+    padding: 0;
+}
+
+/* Container for appointments */
+.appointments-container {
+    max-width: 800px; /* Limit width for better readability */
+    margin: 40px auto; /* Center the container with space above */
+    padding: 20px;
+    background-color: #ffffff; /* White background for the container */
+    border-radius: 12px; /* More pronounced rounded corners */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Softer shadow for elegance */
+}
+
+/* Heading styles */
+h1 {
+    text-align: center; /* Center the heading */
+    color: #333; /* Darker text color */
+    font-size: 2.5em; /* Larger font size */
+    margin-bottom: 20px; /* Space below the heading */
+}
+
+/* Table styles */
+table {
+    width: 100%; /* Full width */
+    border-collapse: collapse; /* Merge table borders */
+    margin-top: 20px; /* Space above the table */
+}
+
+th, td {
+    padding: 12px; /* Space inside table cells */
+    text-align: left; /* Align text to the left */
+    border-bottom: 1px solid #ddd; /* Light gray border */
+}
+
+th {
+    background-color: #4CAF50; /* Green background for headers */
+    color: white; /* White text for headers */
+    font-weight: bold; /* Bold font for headers */
+}
+
+tbody tr:hover {
+    background-color: #f5f5f5; /* Slightly darker gray for hover */
+}
+
+/* Styling for no appointments */
+.no-appointments {
+    text-align: center; /* Center the message */
+    color: #777; /* Gray color for text */
+    font-style: italic; /* Italic style */
+    margin-top: 20px; /* Space above the message */
+}
+
+/* Button styles */
+.button-back {
+    display: inline-block; /* Make it a block to control width */
+    margin-top: 20px; /* Space above the button */
+    padding: 12px 20px; /* Padding inside the button */
+    color: white; /* Text color */
+    background-color: #4CAF50; /* Button background color */
+    text-decoration: none; /* Remove underline */
+    border-radius: 6px; /* Rounded corners */
+    font-weight: bold; /* Bold text */
+    transition: background-color 0.3s ease; /* Smooth background color transition */
+}
+
+.button-back:hover {
+    background-color: #45a049; /* Darker green on hover */
+}
+
+/* Responsive styles */
+@media (max-width: 600px) {
+    .appointments-container {
+        padding: 15px; /* Adjust padding on smaller screens */
+    }
+    
+    h1 {
+        font-size: 2em; /* Smaller font size for headings */
+    }
+
+    th, td {
+        padding: 8px; /* Less padding for smaller devices */
+    }
+}
+</style>
+    </head>
+<body>
+    <div class="appointments-container">
+        <h1>Your Appointments</h1>
+        <table>
+            <thead style="color:red;">
+                <tr>
+                    <th>Username</th>
+                    <th>Pet Name</th>
+                    <th>Selected Package</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% appointments.forEach(appointment => { %>
+                    <tr>
+                        <td><%= appointment.username %></td>
+                        <td><%= appointment.breed ? appointment.breed : 'No Pet' %></td>
+                        <td><%= appointment.selectedPackage %></td>
+                        <td><%= appointment.date %></td>
+                        <td><%= appointment.time %></td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+        <a href="your-back-link-here" class="button-back">Back</a>
+    </div>
+</body>
+</html>

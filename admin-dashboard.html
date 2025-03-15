@@ -1,0 +1,25 @@
+<!-- Admin Dashboard Page (admin-dashboard.html) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - Customer Bookings</title>
+</head>
+<body>
+    <h2>Customer Bookings</h2>
+    <table>
+        <tr>
+            <th>Username</th>
+            <th>Date</th>
+            <th>Time</th>
+        </tr>
+        <% bookings.forEach(booking => { %>
+        <tr>
+            <td><%= booking.username %></td>
+            <td><%= booking.date %></td>
+            <td><%= booking.time %></td>
+        </tr>
+        <% }) %>
+    </table>
+</body>
+</html>

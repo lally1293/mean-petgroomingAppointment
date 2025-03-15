@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <style>
+        /* Add your CSS styling here */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #f4f4f4;
+        }
+    </style>
+</head>
+<body>
+    <h1>Admin Dashboard</h1>
+    <h2>Customer Appointments</h2>
+    <table>
+        <tr>
+            <th>Username</th>
+            <th>Pet Name</th>
+            <th>Package</th>
+            <th>Date</th>
+            <th>Time</th>
+        </tr>
+        <% appointments.forEach(appointment => { %>
+        <tr>
+            <td><%= appointment.username %></td>
+            <td><%= appointment.petName || 'N/A' %></td>
+            <td><%= appointment.selectedPackage || 'N/A' %></td>
+            <td><%= appointment.date %></td>
+            <td><%= appointment.time %></td>
+        </tr>
+        <% }) %>
+    </table>
+</body>
+</html>

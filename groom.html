@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grooming Packages</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+
+.container {
+    max-width: 600px;
+    margin: 20px auto;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.label-container {
+    display: none;
+    margin-bottom: 15px;
+}
+
+.checkbox-container {
+    margin-bottom: 45px;
+}
+
+.checkbox-container input[type="checkbox"] {
+    margin-right: 10px;
+}
+
+h2 {
+    font-size: 30px;
+    color: #333;
+    margin-bottom: 40px;
+}
+button {
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Select Grooming Package</h2>
+ <form id="packageForm" action="/grooming-package" method="post">
+    <div class="checkbox-container">
+        <input type="checkbox" id="package1" name="package" onclick="showPackageDetails(this)">
+        <label for="package1">PAWLUXE</label>
+        <div class="label-container" id="package1-details">
+            Includes haircut and beard trim.
+        </div>
+    </div>
+    <div class="checkbox-container">
+        <input type="checkbox" id="package2" name="package" onclick="showPackageDetails(this)">
+        <label for="package2"> DELUXE GROOMING</label>
+        <div class="label-container" id="package2-details">
+            Includes haircut, beard trim, and hot towel shave.
+        </div>
+    </div>
+    <div class="checkbox-container">
+        <input type="checkbox" id="package3" name="package" onclick="showPackageDetails(this)">
+        <label for="package3">PREMIUM GROOMING</label>
+        <div class="label-container" id="package3-details">
+            Includes haircut, beard trim, hot towel shave, and facial.
+        </div>
+    </div>
+    <div class="checkbox-container">
+        <input type="checkbox" id="package4" name="package" onclick="showPackageDetails(this)">
+        <label for="package4">ULTIMATE GROOMING</label>
+        <div class="label-container" id="package4-details">
+            Includes haircut, beard trim, hot towel shave, facial, and massage.
+        </div>
+    </div>
+<button type="submit">Submit</button>
+
+</form>
+</div>
+
+
+<script>
+function showPackageDetails(checkbox) {
+    var checkboxes = document.getElementsByName("package");
+    var labels = document.getElementsByClassName("label-container");
+    for (var i = 0; i < checkboxes.length; i++) {
+        if (checkboxes[i] !== checkbox) {
+            checkboxes[i].checked = false;
+            labels[i].style.display = "none";
+        }
+    }
+    var detailsId = checkbox.id + "-details";
+    var details = document.getElementById(detailsId);
+    if (checkbox.checked) {
+        details.style.display = "block";
+    } else {
+        details.style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html>
